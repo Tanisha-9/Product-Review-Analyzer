@@ -1,0 +1,131 @@
+/* =============================================================================
+   employee.css — Employee / Analyst Dashboard Theme
+   Data-heavy, analytical, action-oriented design overrides
+   ============================================================================= */
+
+:root{
+  --page-accent: #3B82F6;
+  --page-accent-bg: rgba(59,130,246,.12);
+}
+
+/* Sidebar — analyst blue accent */
+.sidebar{border-right-color:rgba(59,130,246,.12)}
+.product-item.active{
+  background:rgba(59,130,246,.08);
+  border-color:rgba(59,130,246,.22);
+}
+
+/* Critical issue counter badge */
+.critical-counter{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:20px;height:20px;
+  padding:0 5px;
+  background:var(--critical);
+  border-radius:var(--r-full);
+  font-size:.67rem;font-weight:800;
+  color:#fff;
+  animation:pulse-badge 2s ease infinite;
+}
+@keyframes pulse-badge{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,77,79,.5)}
+  50%    {box-shadow:0 0 0 5px rgba(255,77,79,.0)}
+}
+
+/* Employee KPI override — more data-dense */
+.kpi-card.kpi-critical{
+  border-color:rgba(255,77,79,.25);
+  background:rgba(255,77,79,.05);
+}
+.kpi-card.kpi-critical .kpi-value{color:var(--critical)}
+
+/* Defect frequency bars */
+.defect-freq-bar{
+  display:flex;align-items:center;gap:.65rem;
+  margin:.45rem 0;
+}
+.defect-freq-label{font-size:.75rem;color:var(--text-secondary);width:160px;flex-shrink:0;truncate:ellipsis;overflow:hidden;white-space:nowrap}
+.defect-freq-track{flex:1;height:7px;background:rgba(255,255,255,.06);border-radius:var(--r-full);overflow:hidden}
+.defect-freq-fill{height:100%;border-radius:var(--r-full);transition:width .9s cubic-bezier(.4,0,.2,1)}
+.defect-freq-fill.critical{background:linear-gradient(90deg,#B91C1C,#EF4444)}
+.defect-freq-fill.high    {background:linear-gradient(90deg,#DC2626,#F87171)}
+.defect-freq-fill.medium  {background:linear-gradient(90deg,#B45309,#F59E0B)}
+.defect-freq-fill.low     {background:linear-gradient(90deg,#065F46,#10B981)}
+.defect-freq-count{font-size:.75rem;font-weight:700;width:40px;text-align:right;flex-shrink:0}
+
+/* Seller risk table rows */
+.risk-row-critical td{color:rgba(255,77,79,.9)}
+.risk-row-high     td{color:rgba(239,68,68,.8)}
+.risk-row-medium   td{color:rgba(245,158,11,.8)}
+.risk-row-low      td{color:rgba(16,185,129,.8)}
+
+/* Negative review table highlight */
+.neg-review-row td{
+  border-bottom:1px solid rgba(239,68,68,.06);
+}
+.neg-review-row:hover td{background:rgba(239,68,68,.04)}
+
+/* Action banner — for taking action on defects */
+.action-card{
+  background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(139,92,246,.06));
+  border:1px solid rgba(59,130,246,.2);
+  border-radius:var(--r-lg);
+  padding:1rem 1.25rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.action-card-icon{font-size:1.6rem;flex-shrink:0}
+.action-card-text h3{font-size:.9rem;font-weight:700;margin-bottom:.2rem}
+.action-card-text p {font-size:.78rem;color:var(--text-secondary)}
+.action-card-btn   {flex-shrink:0;margin-left:auto}
+
+/* Severity pill overrides */
+.sev-critical{background:rgba(255,77,79,.15);color:#FF8081;border:1px solid rgba(255,77,79,.3);padding:.2rem .65rem;border-radius:var(--r-full);font-size:.7rem;font-weight:700}
+.sev-high    {background:rgba(239,68,68,.12);color:#F87171;border:1px solid rgba(239,68,68,.25);padding:.2rem .65rem;border-radius:var(--r-full);font-size:.7rem;font-weight:700}
+.sev-medium  {background:rgba(245,158,11,.12);color:#FCD34D;border:1px solid rgba(245,158,11,.25);padding:.2rem .65rem;border-radius:var(--r-full);font-size:.7rem;font-weight:700}
+.sev-low     {background:rgba(16,185,129,.12);color:#6EE7B7;border:1px solid rgba(16,185,129,.25);padding:.2rem .65rem;border-radius:var(--r-full);font-size:.7rem;font-weight:700}
+
+/* Export button */
+.export-btn{
+  background:rgba(16,185,129,.12);
+  border:1px solid rgba(16,185,129,.25);
+  color:var(--positive);
+  padding:.45rem 1rem;
+  border-radius:var(--r-md);
+  font-size:.8rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:.4rem;
+  transition:all .2s ease;cursor:pointer;
+}
+.export-btn:hover{background:rgba(16,185,129,.22);transform:translateY(-1px)}
+
+/* Stat callout box */
+.stat-callout{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.75rem 1rem;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border-glass);
+  border-radius:var(--r-md);
+}
+.stat-callout .callout-val{font-size:1.3rem;font-weight:800;letter-spacing:-.03em}
+.stat-callout .callout-label{font-size:.73rem;color:var(--text-muted)}
+
+/* Trend arrow */
+.trend-tag{
+  display:inline-flex;align-items:center;gap:.25rem;
+  padding:.18rem .55rem;
+  border-radius:var(--r-full);
+  font-size:.7rem;font-weight:600;
+}
+.trend-tag.up   {background:rgba(239,68,68,.1);color:var(--negative)}
+.trend-tag.down {background:rgba(16,185,129,.1);color:var(--positive)}
+.trend-tag.flat {background:rgba(107,114,128,.1);color:var(--text-muted)}
+
+/* View table header */
+.section-divider{
+  display:flex;align-items:center;gap:.75rem;
+  margin:1.25rem 0 1rem;
+}
+.section-divider h2{font-size:.95rem;font-weight:700;white-space:nowrap}
+.section-divider::after{content:'';flex:1;height:1px;background:var(--border-glass)}
+
+@media(max-width:768px){
+  .defect-freq-label{width:100px}
+}
